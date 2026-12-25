@@ -11,8 +11,6 @@
       --primary: #ff6b4a;
       --primary-hover: #f25533;
       --primary-soft: #fff0eb;
-      --secondary: #4a90e2;
-      --accent: #ffb703;
       --success: #2ec4b6;
       --success-bg: #e7f9f7;
       --danger: #ef476f;
@@ -42,7 +40,7 @@
 
     .app {
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
     }
 
     .header {
@@ -77,7 +75,6 @@
       margin-top: 4px;
     }
 
-    /* Stats Bar */
     .stats-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -113,12 +110,11 @@
     .stat-pill.best .value { color: #f59e0b; }
     .stat-pill.wrong .value { color: #ef476f; }
 
-    /* Navigation Tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.78);
       padding: 6px;
       border-radius: 16px;
       border: 1.5px solid var(--border);
@@ -143,7 +139,6 @@
       box-shadow: 0 6px 14px rgba(255, 107, 74, 0.28);
     }
 
-    /* Main Card */
     .card {
       background: var(--card-bg);
       border-radius: var(--radius);
@@ -152,11 +147,8 @@
       border: 1.5px solid #ffe8e2;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
-    /* Home / Menu */
     .mode-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -165,9 +157,7 @@
     }
 
     @media (min-width: 560px) {
-      .mode-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .mode-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     .mode-card {
@@ -187,25 +177,11 @@
       box-shadow: 0 8px 18px rgba(255, 107, 74, 0.12);
     }
 
-    .mode-card .icon {
-      font-size: 26px;
-      margin-bottom: 6px;
-      display: block;
-    }
+    .mode-card .icon { font-size: 26px; margin-bottom: 6px; display: block; }
+    .mode-card h3 { font-size: 16px; color: var(--text-main); margin-bottom: 4px; }
+    .mode-card p { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
+    .mode-card.full { grid-column: 1 / -1; background: linear-gradient(135deg, #fff5f2, #fff9ec); border-color: #ffd8ce; }
 
-    .mode-card h3 {
-      font-size: 16px;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .mode-card p {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    /* Quiz Top Bar */
     .quiz-top {
       display: flex;
       justify-content: space-between;
@@ -227,11 +203,7 @@
       color: var(--primary);
     }
 
-    .timer-chip {
-      background: #fff3cd;
-      color: #b45309;
-    }
-
+    .timer-chip { background: #fff3cd; color: #b45309; }
     .timer-chip.urgent {
       background: var(--danger-bg);
       color: var(--danger);
@@ -268,10 +240,20 @@
       margin-bottom: 18px;
     }
 
-    .options {
-      display: grid;
-      gap: 10px;
+    .q-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      background: #eef6ff;
+      color: #2563eb;
     }
+
+    .q-badge.note { background: #fff0eb; color: #ff6b4a; }
+
+    .options { display: grid; gap: 10px; }
 
     .option-btn {
       width: 100%;
@@ -307,9 +289,7 @@
       color: #be123c;
     }
 
-    .option-btn:disabled {
-      cursor: default;
-    }
+    .option-btn:disabled { cursor: default; }
 
     .opt-letter {
       width: 28px;
@@ -325,15 +305,8 @@
       flex-shrink: 0;
     }
 
-    .option-btn.correct .opt-letter {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .option-btn.wrong .opt-letter {
-      background: var(--danger);
-      color: #fff;
-    }
+    .option-btn.correct .opt-letter { background: var(--success); color: #fff; }
+    .option-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
 
     .feedback-box {
       margin-top: 16px;
@@ -344,17 +317,8 @@
       border: 1.5px solid transparent;
     }
 
-    .feedback-box.ok {
-      background: var(--success-bg);
-      border-color: #99e9e1;
-      color: #115e59;
-    }
-
-    .feedback-box.bad {
-      background: var(--danger-bg);
-      border-color: #f9b8c7;
-      color: #9f1239;
-    }
+    .feedback-box.ok { background: var(--success-bg); border-color: #99e9e1; color: #115e59; }
+    .feedback-box.bad { background: var(--danger-bg); border-color: #f9b8c7; color: #9f1239; }
 
     .quiz-actions {
       margin-top: 16px;
@@ -376,43 +340,15 @@
     }
 
     .btn:active { transform: scale(0.98); }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 6px 14px rgba(255, 107, 74, 0.25);
-    }
-
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 14px rgba(255, 107, 74, 0.25); }
     .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-ghost {
-      background: #f6eeec;
-      color: var(--text-main);
-    }
-
+    .btn-ghost { background: #f6eeec; color: var(--text-main); }
     .btn-ghost:hover { background: #ede0dc; }
 
-    /* Result Screen */
-    .result-box {
-      text-align: center;
-      padding: 12px 4px;
-    }
-
-    .result-emoji {
-      font-size: 52px;
-      margin-bottom: 6px;
-    }
-
-    .result-box h2 {
-      font-size: 24px;
-      margin-bottom: 6px;
-    }
-
-    .result-box p {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 18px;
-    }
+    .result-box { text-align: center; padding: 12px 4px; }
+    .result-emoji { font-size: 52px; margin-bottom: 6px; }
+    .result-box h2 { font-size: 24px; margin-bottom: 6px; }
+    .result-box p { color: var(--text-muted); font-size: 14px; margin-bottom: 18px; }
 
     .result-stats {
       display: grid;
@@ -428,55 +364,29 @@
       padding: 12px;
     }
 
-    .result-stat .num {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary);
-    }
+    .result-stat .num { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .result-stat .lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-    .result-stat .lbl {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Cheat Sheet */
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .filter-pill {
       border: 1.5px solid #f0e2de;
       background: #fff;
       color: var(--text-muted);
       font-size: 12px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
     }
+    .filter-pill.active { background: #2d3142; color: #fff; border-color: #2d3142; }
 
-    .filter-pill.active {
-      background: #2d3142;
-      color: #fff;
-      border-color: #2d3142;
-    }
-
-    .note-list {
-      display: grid;
-      gap: 10px;
-    }
-
+    .note-list { display: grid; gap: 10px; }
     .note-item {
       border: 1.5px solid #f3e6e2;
       border-radius: 16px;
       padding: 14px;
       background: #fffdfb;
     }
-
     .note-item h4 {
       font-size: 15px;
       color: var(--primary);
@@ -487,7 +397,6 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-
     .note-tag {
       font-size: 11px;
       background: #eef6ff;
@@ -496,13 +405,7 @@
       border-radius: 999px;
       font-weight: 700;
     }
-
-    .note-item ul {
-      padding-left: 18px;
-      font-size: 13.5px;
-      color: #3f4456;
-      line-height: 1.55;
-    }
+    .note-item ul { padding-left: 18px; font-size: 13.5px; color: #3f4456; line-height: 1.55; }
 
     .footer-note {
       text-align: center;
@@ -515,9 +418,9 @@
 <body>
   <div class="app">
     <header class="header">
-      <div class="badge-title">🧋 Bingxue Quiz • Học Nhanh Nhớ Lâu</div>
+      <div class="badge-title">🧋 Bingxue Quiz • 40 Câu Cốt Lõi</div>
       <h1>Ôn Tập Công Thức Pha Chế</h1>
-      <p>Chọn chế độ học, giữ chuỗi Streak và thử thách 60 giây siêu tốc!</p>
+      <p>Tách riêng Lưu ý & Topping và Nguyên liệu sơ chế • Xáo câu & đảo đáp án mỗi lượt</p>
     </header>
 
     <section class="stats-bar">
@@ -538,53 +441,54 @@
     <nav class="tabs">
       <button class="tab-btn active" data-tab="home">🎮 Chọn chế độ</button>
       <button class="tab-btn" data-tab="cheatsheet">📋 Tóm tắt nhanh</button>
-      <button class="tab-btn" id="btn-review-wrong" data-tab="review">🩹 Ôn câu sai</button>
+      <button class="tab-btn" data-tab="review">🩹 Ôn câu sai</button>
     </nav>
 
-    <!-- HOME TAB -->
+    <!-- HOME -->
     <main class="card" id="tab-home">
-      <h2 style="font-size:18px; margin-bottom:4px;">Hôm nay muốn luyện kiểu gì nào?</h2>
-      <p style="font-size:13.5px; color:var(--text-muted);">Tổng cộng có <strong id="total-q">0</strong> câu bám sát tài liệu sơ chế & pha chế.</p>
+      <h2 style="font-size:18px; margin-bottom:4px;">Chọn phần muốn luyện tập</h2>
+      <p style="font-size:13.5px; color:var(--text-muted);">Gồm <strong>12 câu Lưu ý & Topping</strong> + <strong>28 câu Nguyên liệu sơ chế</strong> (định lượng 1 phần chuẩn).</p>
 
       <div class="mode-grid">
-        <button class="mode-card" onclick="startQuiz('quick')">
-          <span class="icon">✨</span>
-          <h3>Luyện nhanh 10 câu</h3>
-          <p>Trộn ngẫu nhiên tỷ lệ, nhiệt độ ủ, thời gian bảo quản và định lượng topping.</p>
+        <button class="mode-card" onclick="startQuiz('note')">
+          <span class="icon">🥤</span>
+          <h3>Lưu ý & Topping (12 câu)</h3>
+          <p>Lắc cốc chữ X, mức đá, đồ uống nóng, làm nước đá, sai số cân & định lượng topping.</p>
+        </button>
+
+        <button class="mode-card" onclick="startQuiz('prep')">
+          <span class="icon">🍵</span>
+          <h3>Nguyên liệu sơ chế (28 câu)</h3>
+          <p>Toàn bộ 11 mục nguyên liệu lấy chuẩn 1 phần, tỷ lệ, nhiệt độ, ủ/xay, HSD & lưu ý.</p>
+        </button>
+
+        <button class="mode-card" onclick="startQuiz('all')">
+          <span class="icon">📚</span>
+          <h3>Luyện tổng hợp (40 câu)</h3>
+          <p>Trộn ngẫu nhiên cả 2 phần để kiểm tra phản xạ toàn diện.</p>
         </button>
 
         <button class="mode-card" onclick="startQuiz('speed60')">
           <span class="icon">⏱️</span>
           <h3>Chế độ 60 giây</h3>
-          <p>Trả lời càng nhanh càng tốt trong 60s để cày điểm & giữ streak cháy máy!</p>
-        </button>
-
-        <button class="mode-card" onclick="startQuiz('all')">
-          <span class="icon">📚</span>
-          <h3>Ôn toàn bộ bộ đề</h3>
-          <p>Làm hết tất cả câu hỏi một lượt để chắc chắn không sót phần nào.</p>
-        </button>
-
-        <button class="mode-card" onclick="startQuiz('wrong')">
-          <span class="icon">🩹</span>
-          <h3>Chữa câu hay sai</h3>
-          <p>Chỉ luyện lại những câu bạn từng chọn nhầm (tự lưu trên máy).</p>
+          <p>Trả lời càng nhanh càng tốt trong 60s để cày điểm & giữ chuỗi streak cháy máy!</p>
         </button>
       </div>
     </main>
 
-    <!-- QUIZ TAB -->
+    <!-- QUIZ -->
     <main class="card hidden" id="tab-quiz">
       <div class="quiz-top">
-        <span class="chip" id="quiz-mode-label">Chế độ: Luyện nhanh</span>
+        <span class="chip" id="quiz-mode-label">Chế độ</span>
         <span class="chip timer-chip hidden" id="quiz-timer">⏱ 60s</span>
-        <span class="chip" style="background:#eef6ff; color:#2563eb;" id="quiz-progress-text">Câu 1/10</span>
+        <span class="chip" style="background:#eef6ff; color:#2563eb;" id="quiz-progress-text">Câu 1/12</span>
       </div>
 
       <div class="progress-wrap">
         <div class="progress-fill" id="progress-fill"></div>
       </div>
 
+      <div id="question-badge" class="q-badge">Lưu ý & Topping</div>
       <div class="question-text" id="question-text">Đang tải câu hỏi...</div>
       <div class="options" id="options-container"></div>
 
@@ -596,12 +500,12 @@
       </div>
     </main>
 
-    <!-- RESULT TAB -->
+    <!-- RESULT -->
     <main class="card hidden" id="tab-result">
       <div class="result-box">
         <div class="result-emoji" id="res-emoji">🎉</div>
         <h2 id="res-title">Hoàn thành rồi!</h2>
-        <p id="res-subtitle">Bạn làm tốt lắm, giữ phong độ này nhé!</p>
+        <p id="res-subtitle">Bạn làm tốt lắm!</p>
 
         <div class="result-stats">
           <div class="result-stat">
@@ -625,308 +529,560 @@
       </div>
     </main>
 
-    <!-- CHEATSHEET TAB -->
+    <!-- CHEATSHEET -->
     <main class="card hidden" id="tab-cheatsheet">
-      <h2 style="font-size:18px; margin-bottom:10px;">Bảng tóm tắt dễ nhớ</h2>
+      <h2 style="font-size:18px; margin-bottom:10px;">Bảng tóm tắt nhanh (1 phần chuẩn)</h2>
       <div class="filter-row" id="cheat-filters">
-        <button class="filter-pill active" data-cat="all">Tất cả</button>
-        <button class="filter-pill" data-cat="tea">Nhóm trà ủ</button>
-        <button class="filter-pill" data-cat="jelly">Thạch & Trân châu</button>
-        <button class="filter-pill" data-cat="milk">Kem & Cốt sữa</button>
-        <button class="filter-pill" data-cat="topping">Topping & Thao tác</button>
+        <button class="filter-pill active" data-cat="note">Lưu ý & Topping</button>
+        <button class="filter-pill" data-cat="prep">Nguyên liệu sơ chế</button>
       </div>
       <div class="note-list" id="note-list"></div>
     </main>
 
-    <div class="footer-note">Tự động lưu Kỷ lục Streak & Câu cần ôn bằng trình duyệt • Sẵn sàng đẩy lên GitHub Pages</div>
+    <div class="footer-note">Tự động lưu Kỷ lục Streak & Câu cần ôn • Đẩy thẳng lên GitHub Pages</div>
   </div>
 
   <script>
-    // Bộ câu hỏi chuẩn theo tài liệu PDF Bingxue
+    // 40 câu hỏi chuẩn: 12 câu Lưu ý & Topping + 28 câu Nguyên liệu sơ chế (chuẩn 1 phần)
     const QUESTIONS = [
+      // === PHẦN 1: LƯU Ý & TOPPING (12 câu) ===
       {
         id: 1,
-        cat: "Thao tác",
-        q: "Khi lắc cốc hình chữ X sau khi niêm phong màng ép, cần lắc mạnh bao nhiêu lần?",
-        options: ["3 ~ 5 lần", "6 ~ 10 lần", "12 ~ 15 lần", "15 ~ 20 lần"],
-        answer: 1,
-        exp: "Vỗ lên màng ép miệng cốc, lắc hình chữ X (đáy hướng lên trên) mạnh 6 ~ 10 lần đến khi trộn đều."
+        section: "note",
+        tag: "Lưu ý • Thao tác cốc",
+        q: "Sau khi niêm phong miệng cốc, vỗ màng ép và lắc cốc hình chữ X (đáy hướng lên trên) bao nhiêu lần?",
+        options: ["6 ~ 10 lần", "3 ~ 5 lần", "12 ~ 15 lần", "15 ~ 20 lần"],
+        answer: 0,
+        exp: "Dùng một tay giữ hình chữ X ở giữa cốc, đáy hướng lên trên, lắc mạnh 6 ~ 10 lần cho đến khi trộn đều."
       },
       {
         id: 2,
-        cat: "Thao tác",
-        q: "Khi pha đồ uống lạnh loại 'Ít đá', đổ đá đến mức nào?",
-        options: ["Đầy miệng cốc", "Ngang logo Bingxue", "Một nửa cốc", "Cách miệng cốc 2cm"],
-        answer: 1,
-        exp: "Đá bình thường: đầy miệng cốc. Ít đá: ngang logo Bingxue. Sau đó thêm nước cách miệng cốc 0,5cm."
+        section: "note",
+        tag: "Lưu ý • Uống lạnh",
+        q: "Khi pha đồ uống lạnh loại 'Đá bình thường', đổ đá và nước đến mức nào?",
+        options: ["Đá đầy miệng cốc, nước cách miệng 0,5cm", "Đá ngang logo Bingxue, nước cách miệng 0,5cm", "Đá đầy miệng cốc, nước cách miệng 1,5cm", "Đá 2/3 cốc, nước đầy miệng cốc"],
+        answer: 0,
+        exp: "Đá bình thường: đổ đá đầy miệng cốc, đổ nước cách miệng cốc 0,5cm."
       },
       {
         id: 3,
-        cat: "Thao tác",
-        q: "Khi pha đồ uống nóng (trừ trà xanh nhài nóng), bước đầu tiên cho khoảng bao nhiêu nước lọc?",
-        options: ["10 - 20ml", "30 - 50ml", "80 - 100ml", "120 - 150ml"],
-        answer: 1,
-        exp: "Uống nóng: cho khoảng 30-50ml nước lọc trước rồi cho nước nóng vào cách miệng cốc 0,5cm."
+        section: "note",
+        tag: "Lưu ý • Uống lạnh",
+        q: "Khi pha đồ uống lạnh loại 'Ít đá', đổ đá đến mức nào?",
+        options: ["Ngang logo Bingxue", "Một nửa cốc", "Đầy miệng cốc", "Cách miệng cốc 2cm"],
+        answer: 0,
+        exp: "Ít đá: đổ đá ngang logo Bingxue, thêm nước cách miệng cốc 0,5cm. Không đá: chỉ đổ nước cách miệng cốc 0,5cm."
       },
       {
         id: 4,
-        cat: "Topping",
-        q: "Định lượng 1 thìa gạt thạch dừa là bao nhiêu gam?",
-        options: ["15g ± 2g", "25g ± 2g", "40g ± 2g", "50g ± 2g"],
-        answer: 1,
-        exp: "Thạch dừa 1 thìa gạt = 25g ± 2g (giống mứt chanh leo, đào cô đặc, mứt dâu tây)."
+        section: "note",
+        tag: "Lưu ý • Uống nóng",
+        q: "Khi pha đồ uống nóng (trừ trà xanh nhài nóng), bước đầu tiên cho khoảng bao nhiêu nước lọc?",
+        options: ["30 - 50ml nước lọc", "10 - 20ml nước lọc", "80 - 100ml nước lọc", "Cho toàn bộ nước nóng ngay"],
+        answer: 0,
+        exp: "Uống nóng (cốc giấy): cho 30-50ml nước lọc trước rồi thêm nước nóng cách miệng cốc 0,5cm (trừ trà xanh nhài nóng dùng toàn bộ nước nóng)."
       },
       {
         id: 5,
-        cat: "Topping",
-        q: "Định lượng 1 thìa gạt trân châu đường đen là bao nhiêu, và 1 thìa đầy là bao nhiêu?",
-        options: ["Gạt 40g, đầy 60g", "Gạt 60g, đầy 80g", "Gạt 80g, đầy 100g ± 5g", "Gạt 100g, đầy 120g"],
-        answer: 2,
-        exp: "Trân châu đường đen: 1 thìa gạt = 80g, 1 thìa đầy = 100g ± 5g."
+        section: "note",
+        tag: "Lưu ý • Topping",
+        q: "Nhóm 'Trà sữa Bingxue / Kem / Trà' có topping tùy chọn 1 phần gồm những gì?",
+        options: [
+          "1 thìa gạt thạch dừa (25g), 1 thìa gạt trân châu (40g), 1 thìa to thạch trà (40g)",
+          "1 thìa gạt thạch dừa (25g), 1 thìa to thạch trà (40g)",
+          "1 thìa đầy trân châu (100g)",
+          "1 thìa gạt mứt dâu tây (25g), 1 thìa gạt thạch dừa (25g)"
+        ],
+        answer: 0,
+        exp: "Trà sữa Bingxue / Kem / Trà: 1 thìa gạt thạch dừa (25g), 1 thìa gạt trân châu (40g), 1 thìa to thạch trà (40g)."
       },
       {
         id: 6,
-        cat: "Topping",
-        q: "Định lượng 1 thìa lớn thạch trà xanh là bao nhiêu gam?",
-        options: ["40g ± 5g", "60g ± 5g", "80g ± 5g", "100g ± 5g"],
-        answer: 2,
-        exp: "Thạch trà xanh: 1 thìa lớn = 80g ± 5g."
+        section: "note",
+        tag: "Lưu ý • Topping",
+        q: "Nhóm 'Trà hoa quả tươi / Thức uống Bingxue từ dừa' có topping tùy chọn 1 phần là?",
+        options: [
+          "1 thìa gạt thạch dừa (25g), 1 thìa to thạch trà (40g)",
+          "1 thìa gạt thạch dừa (25g), 1 thìa gạt trân châu (40g)",
+          "1 thìa lớn thạch trà xanh (80g)",
+          "2 thìa gạt thạch dừa (50g)"
+        ],
+        answer: 0,
+        exp: "Trà hoa quả tươi & Thức uống từ dừa: 1 thìa gạt thạch dừa (25g), 1 thìa to thạch trà (40g)."
       },
       {
         id: 7,
-        cat: "Kem & Sữa",
-        q: "Tỷ lệ pha Kem Nguyên vị / Kem Matcha (bột kem : nước lọc) là bao nhiêu?",
-        options: ["1 : 3", "2 : 5", "3 : 8", "4 : 9"],
-        answer: 2,
-        exp: "Kem vị sữa/matcha : nước lọc = 3 : 8. Ví dụ 1 phần: 3000g bột kem + 8000g nước lọc."
+        section: "note",
+        tag: "Lưu ý • Định lượng",
+        q: "Định lượng 1 thìa gạt của mứt chanh leo, đào cô đặc, mứt dâu tây và thạch dừa đều bằng bao nhiêu?",
+        options: ["25g ± 2g", "15g ± 2g", "40g ± 5g", "50g ± 5g"],
+        answer: 0,
+        exp: "Tất cả đều chuẩn 1 thìa gạt = 25g ± 2g (riêng nước ép nho và mứt xoài bóp chai/lấy khỏi hộp để cân)."
       },
       {
         id: 8,
-        cat: "Kem & Sữa",
-        q: "Kem Nguyên vị / Matcha giữ lạnh được tối đa bao nhiêu giờ?",
-        options: ["6 giờ", "12 giờ", "18 giờ (đổ bỏ cuối ngày)", "24 giờ"],
-        answer: 2,
-        exp: "Kem bảo quản lạnh 18 giờ và đổ bỏ cuối ngày."
+        section: "note",
+        tag: "Lưu ý • Định lượng",
+        q: "Định lượng 1 thìa gạt và 1 thìa đầy của Trân châu đường đen lần lượt là?",
+        options: ["Gạt = 80g, đầy = 100g ± 5g", "Gạt = 40g, đầy = 60g ± 5g", "Gạt = 60g, đầy = 80g ± 5g", "Gạt = 100g, đầy = 120g ± 5g"],
+        answer: 0,
+        exp: "Trân châu đường đen: 1 thìa gạt = 80g, 1 thìa đầy = 100g ± 5g."
       },
       {
         id: 9,
-        cat: "Kem & Sữa",
-        q: "Sau khi khuấy bột kem 5 phút, cần đậy nắp ủ trong bao lâu rồi mới lọc vào máy?",
-        options: ["10 phút", "15 phút", "20 phút", "30 phút"],
-        answer: 2,
-        exp: "Khuấy đều 5 phút → đậy nắp ủ 20 phút → khuấy lại và lọc qua rây vào máy kem."
+        section: "note",
+        tag: "Lưu ý • Định lượng",
+        q: "Định lượng 1 thìa lớn Thạch trà xanh là bao nhiêu gam?",
+        options: ["80g ± 5g", "40g ± 5g", "60g ± 5g", "100g ± 5g"],
+        answer: 0,
+        exp: "Thạch trà xanh: 1 thìa lớn = 80g ± 5g."
       },
       {
         id: 10,
-        cat: "Thạch",
-        q: "Thời gian bảo quản của Thạch trà và Thạch nho trong tủ lạnh / nhiệt độ thường là?",
-        options: [
-          "Lạnh 2 ngày, thường 6 giờ",
-          "Lạnh 3 ngày, thường 12 giờ",
-          "Lạnh 5 ngày, thường 18 giờ",
-          "Lạnh 1 ngày, thường 8 giờ"
-        ],
-        answer: 1,
-        exp: "Cả Thạch trà và Thạch nho đều bảo quản tủ lạnh 3 ngày, nhiệt độ thường 12 giờ (hủy cuối ngày)."
+        section: "note",
+        tag: "Lưu ý • Sai số cân",
+        q: "Sai số cho phép khi cân nước và đá viên (mức ≤ 500g / > 500g / trên 3000g) là?",
+        options: ["± 5g / ± 10g / ± 50g", "± 2g / ± 5g / ± 20g", "± 10g / ± 20g / ± 50g", "± 5g / ± 15g / ± 30g"],
+        answer: 0,
+        exp: "Nước, đá viên: ≤ 500g ± 5g; > 500g ± 10g; trên 3000g ± 50g."
       },
       {
         id: 11,
-        cat: "Thạch",
-        q: "Tỷ lệ nguyên liệu Thạch trà (bột pudding : trà xanh : siro đường : nước nóng) là?",
-        options: ["1 : 2 : 0,7 : 5", "1 : 1,6 : 0,3 : 10", "1 : 2 : 1 : 6", "1 : 1 : 0,5 : 5"],
+        section: "note",
+        tag: "Lưu ý • Nước đá",
+        q: "Cách làm nước đá chuẩn của quán sử dụng ca đong bao nhiêu lít?",
+        options: ["Ca đong 2,5L (thêm nửa xô đá viên rồi thêm nước lọc)", "Ca đong 5L (cho đầy đá viên)", "Ca đong 1,5L (1/3 đá viên)", "Thùng giữ nhiệt (chỉ nước lạnh)"],
         answer: 0,
-        exp: "Thạch trà: 1 : 2 : 0,7 : 5 (1 phần = 300g pudding + 600g trà xanh + 210g siro + 1500g nước nóng)."
+        exp: "Thêm nửa xô đá viên vào ca đong 2,5L, sau đó thêm nước lọc và khuấy đều để luôn có đá viên trong ca."
       },
       {
         id: 12,
-        cat: "Thạch",
-        q: "Tỷ lệ nguyên liệu Thạch nho (bột pudding : nước cốt nho : siro đường : nước nóng) là?",
-        options: ["1 : 2 : 0,7 : 5", "1 : 1,6 : 0,3 : 10", "1 : 1,5 : 0,5 : 8", "1 : 2 : 0,5 : 10"],
-        answer: 1,
-        exp: "Thạch nho: 1 : 1,6 : 0,3 : 10 (1 phần = 300g pudding + 480g cốt nho + 90g siro + 3000g nước nóng)."
+        section: "note",
+        tag: "Lưu ý • Dụng cụ",
+        q: "Quy định về dụng cụ 'thìa gạt' và 'muôi thủng lớn' dùng trong quầy là?",
+        options: [
+          "Thìa gạt dùng thìa mứt tiêu chuẩn; muôi thủng lớn dùng muôi thủng inox có móc treo tiêu chuẩn",
+          "Dùng chung 1 loại thìa nhựa",
+          "Thìa gạt dùng muôi inox, muôi lớn dùng thìa mứt",
+          "Không quy định loại thìa"
+        ],
+        answer: 0,
+        exp: "Thìa gạt sử dụng thìa mứt tiêu chuẩn, muôi thủng lớn sử dụng muôi thủng inox có móc treo tiêu chuẩn."
       },
+
+      // === PHẦN 2: NGUYÊN LIỆU SƠ CHẾ — 1 PHẦN CHUẨN (28 câu) ===
+      // 1. Kem Nguyên vị / Matcha
       {
         id: 13,
-        cat: "Trân châu",
-        q: "Trân châu đường đen có tỷ lệ (trân châu : siro đường nâu) là bao nhiêu?",
-        options: ["1 : 0,2", "1 : 0,3", "1 : 0,5", "1 : 0,7"],
-        answer: 1,
-        exp: "Trân châu : siro đường nâu = 1 : 0,3 (1 phần 1000g trân châu trộn 300g đường nâu)."
+        section: "prep",
+        tag: "1. Kem Nguyên vị / Matcha",
+        q: "Tỷ lệ pha Kem Nguyên vị / Kem Matcha (bột kem : nước lọc) là bao nhiêu?",
+        options: ["3 : 8", "2 : 5", "1 : 3", "4 : 9"],
+        answer: 0,
+        exp: "Kem vị sữa/matcha : nước lọc = 3 : 8."
       },
       {
         id: 14,
-        cat: "Trân châu",
-        q: "Nồi trân châu tự động nấu và ủ theo thời gian nào?",
-        options: ["Nấu 20 phút, ủ 15 phút", "Nấu 25 phút, ủ 20 phút", "Nấu 30 phút, ủ 15 phút", "Nấu 25 phút, ủ 10 phút"],
-        answer: 1,
-        exp: "Nồi tự nấu 25 phút (mỗi 5 phút khuấy 1 lần), sau đó tự chuyển qua chế độ ủ 20 phút."
+        section: "prep",
+        tag: "1. Kem Nguyên vị / Matcha",
+        q: "Định lượng 1 phần Kem gồm bao nhiêu bột kem và nước lọc?",
+        options: ["3000g bột kem + 8000g nước lọc", "1500g bột kem + 4000g nước lọc", "4500g bột kem + 12000g nước lọc", "2000g bột kem + 6000g nước lọc"],
+        answer: 0,
+        exp: "1 phần Kem: 3000g bột kem + 8000g nước lọc. Khi xi lanh rỗng, nước kem không được ít hơn nửa phần (4000g nước)."
       },
       {
         id: 15,
-        cat: "Trân châu",
-        q: "Trân châu đường đen giữ ấm ở nhiệt độ nào và tối đa bao lâu?",
-        options: ["35°C trong 6 giờ", "45°C trong 8 giờ", "30°C trong 4 giờ", "50°C trong 6 giờ"],
+        section: "prep",
+        tag: "1. Kem Nguyên vị / Matcha",
+        q: "Kem Nguyên vị / Matcha giữ lạnh tối đa bao lâu & sau khi khuấy 5 phút cần ủ mấy phút?",
+        options: ["Giữ lạnh 18 giờ, ủ 20 phút", "Giữ lạnh 12 giờ, ủ 15 phút", "Giữ lạnh 24 giờ, ủ 20 phút", "Giữ lạnh 6 giờ, ủ 10 phút"],
         answer: 0,
-        exp: "Chỉnh giữ ấm 35°C, bảo quản tối đa 6 giờ. Sau 2h cứ mỗi 30 phút thêm 60ml nước nóng/1000g trân châu."
+        exp: "Bảo quản lạnh 18 giờ (đổ bỏ cuối ngày). Khuấy đều 5 phút → đậy nắp ủ 20 phút → khuấy lại và lọc qua rây vào máy kem."
       },
+
+      // 2. Thạch trà
       {
         id: 16,
-        cat: "Trà ủ",
-        q: "Nhiệt độ nước và thời gian ủ Trà hoa nhài là bao nhiêu?",
-        options: ["70°C - 5 phút", "80°C - 8 phút", "90°C - 10 phút", "90°C - 8 phút"],
+        section: "prep",
+        tag: "2. Thạch trà",
+        q: "Tỷ lệ Thạch trà (bột pudding : trà xanh : siro đường : nước nóng) là?",
+        options: ["1 : 2 : 0,7 : 5", "1 : 1,6 : 0,3 : 10", "1 : 2 : 1 : 6", "1 : 1 : 0,5 : 5"],
         answer: 0,
-        exp: "Trà nhài ủ mở nắp 5 phút ở 70°C. Tỷ lệ trà : nước nóng : đá = 1 : 25 : 15."
+        exp: "Thạch trà: 1 : 2 : 0,7 : 5."
       },
       {
         id: 17,
-        cat: "Trà ủ",
-        q: "Nhiệt độ nước và thời gian ủ Hồng trà Ruby là bao nhiêu?",
-        options: ["70°C - 5 phút", "90°C - 8 phút", "90°C - 10 phút", "85°C - 12 phút"],
-        answer: 2,
-        exp: "Hồng trà Ruby ủ đậy nắp 10 phút ở 90°C (5 phút mở nắp khuấy lại 1 lần). Tỷ lệ 1 : 1 : 30 (trà : siro nâu : nước)."
+        section: "prep",
+        tag: "2. Thạch trà",
+        q: "Định lượng 1 phần Thạch trà (dự tính ~32 cốc) gồm những gì?",
+        options: [
+          "300g pudding + 600g trà xanh + 210g siro + 1500g nước nóng",
+          "300g pudding + 480g cốt nho + 90g siro + 3000g nước nóng",
+          "150g pudding + 300g trà xanh + 105g siro + 750g nước nóng",
+          "100g pudding + 200g trà xanh + 70g siro + 500g nước nóng"
+        ],
+        answer: 0,
+        exp: "1 phần Thạch trà (~32 cốc): 300g pudding, 600g nước trà xanh, 210g siro/đường, 1500g nước nóng."
       },
       {
         id: 18,
-        cat: "Trà ủ",
-        q: "Nhiệt độ nước và thời gian ủ Trà Ô Long là bao nhiêu?",
-        options: ["70°C - 5 phút", "90°C - 8 phút", "90°C - 10 phút", "80°C - 6 phút"],
-        answer: 1,
-        exp: "Trà Ô Long ủ đậy nắp kín 8 phút ở 90°C. Tỷ lệ trà : nước nóng : đá = 1 : 28 : 12."
+        section: "prep",
+        tag: "2. Thạch trà",
+        q: "Thời gian bảo quản của Thạch trà (và cả Thạch nho) là bao lâu?",
+        options: ["Tủ lạnh 3 ngày, nhiệt độ thường 12 giờ", "Tủ lạnh 2 ngày, nhiệt độ thường 6 giờ", "Tủ lạnh 3 ngày, nhiệt độ thường 18 giờ", "Tủ lạnh 1 ngày, nhiệt độ thường 12 giờ"],
+        answer: 0,
+        exp: "Cả Thạch trà và Thạch nho đều cần làm trước 1 ngày, bảo quản lạnh 3 ngày, nhiệt độ thường 12 giờ (hủy cuối ngày)."
       },
+
+      // 3. Trân châu đường đen
       {
         id: 19,
-        cat: "Trà ủ",
-        q: "Cả 3 loại nước cốt trà (Trà nhài, Hồng trà Ruby, Trà Ô Long) bảo quản tối đa bao lâu?",
-        options: ["4 giờ", "6 giờ", "12 giờ", "18 giờ"],
-        answer: 1,
-        exp: "Tất cả nước cốt trà ủ đều bảo quản 6 giờ trong thùng giữ nhiệt và đổ bỏ khi hết giờ."
+        section: "prep",
+        tag: "3. Trân châu đường đen",
+        q: "Tỷ lệ Trân châu đường đen (trân châu : siro đường nâu) là?",
+        options: ["1 : 0,3", "1 : 0,5", "1 : 0,2", "1 : 0,7"],
+        answer: 0,
+        exp: "Trân châu : siro đường nâu = 1 : 0,3."
       },
       {
         id: 20,
-        cat: "Kem & Sữa",
-        q: "Tỷ lệ pha Trà sữa (nước Hồng trà : bột pha trà sữa) là bao nhiêu?",
-        options: ["2 : 1", "3 : 1", "4 : 1", "10 : 3"],
-        answer: 1,
-        exp: "Hồng trà : bột trà sữa = 3 : 1 (1 phần = 2000g hồng trà + 666g bột trà sữa), bảo quản 6 giờ."
+        section: "prep",
+        tag: "3. Trân châu đường đen",
+        q: "Định lượng 1 phần Trân châu đường đen (ước tính ~23 cốc) gồm những gì?",
+        options: [
+          "1000g trân châu + 300g đường nâu + 2500g nước nóng",
+          "500g trân châu + 150g đường nâu + 2500g nước nóng",
+          "1000g trân châu + 200g đường nâu + 3000g nước nóng",
+          "1000g trân châu + 300g đường nâu + 1500g nước nóng"
+        ],
+        answer: 0,
+        exp: "1 phần: 1000g trân châu, 300g đường nâu, 2500g nước nóng (kể cả nấu nửa phần vẫn giữ 2500g nước nóng)."
       },
       {
         id: 21,
-        cat: "Kem & Sữa",
-        q: "Tỷ lệ pha Nước cốt dừa và Nước cốt sữa (bột : nước nóng : đá viên) là giống nhau. Tỷ lệ đó là?",
-        options: ["10 : 7 : 3", "10 : 5 : 5", "8 : 6 : 2", "10 : 8 : 2"],
+        section: "prep",
+        tag: "3. Trân châu đường đen",
+        q: "Chế độ tự động nấu và ủ của nồi trân châu là bao nhiêu phút, và lọc bằng nước lọc mấy lần?",
+        options: ["Nấu 25 phút, ủ 20 phút, lọc 5 lần", "Nấu 20 phút, ủ 15 phút, lọc 3 lần", "Nấu 30 phút, ủ 20 phút, lọc 5 lần", "Nấu 25 phút, ủ 10 phút, lọc 4 lần"],
         answer: 0,
-        exp: "Cả Nước cốt dừa và Nước cốt sữa đều có tỷ lệ bột : nước nóng : đá viên = 10 : 7 : 3 (6h ca đong / 12h tủ lạnh)."
+        exp: "Nồi tự nấu 25 phút (mỗi 5 phút khuấy lại 1 lần) → tự ủ 20 phút → lọc bằng nước lọc 5 lần."
       },
       {
         id: 22,
-        cat: "Kem & Sữa",
-        q: "Tỷ lệ pha Nước Matcha (bột matcha : nước lọc) và thời gian xay trên máy sinh tố là?",
-        options: ["1:2, xay 10s", "1:3, xay 13s", "1:4, xay 15s", "1:3, xay 20s"],
-        answer: 1,
-        exp: "1 phần Nước Matcha: 100g bột + 300g nước lọc, xay 13 giây, lọc vào ca 2,5L, bảo quản 12h tủ mát."
+        section: "prep",
+        tag: "3. Trân châu đường đen",
+        q: "Trân châu giữ ấm ở nhiệt độ nào, tối đa mấy giờ, và sau 2h xử lý sao?",
+        options: [
+          "35°C trong 6 giờ; sau 2h cứ 30 phút thêm 60ml nước nóng/1000g",
+          "45°C trong 6 giờ; sau 2h cứ 30 phút thêm 100ml nước nóng",
+          "35°C trong 4 giờ; sau 2h cứ 20 phút thêm 50ml nước nóng",
+          "30°C trong 8 giờ; không cần thêm nước"
+        ],
+        answer: 0,
+        exp: "Giữ ấm 35°C tối đa 6 giờ. Sau 2 giờ, cứ mỗi 30 phút thêm 60ml nước nóng tương đương với 1000g trân châu."
+      },
+
+      // 4. Nước trà nhài
+      {
+        id: 23,
+        section: "prep",
+        tag: "4. Nước trà nhài",
+        q: "Tỷ lệ pha Nước trà nhài (trà hoa nhài : nước nóng : đá viên) là?",
+        options: ["1 : 25 : 15", "1 : 28 : 12", "1 : 1 : 30", "1 : 20 : 10"],
+        answer: 0,
+        exp: "Trà nhài : nước nóng (70°C) : đá viên = 1 : 25 : 15."
+      },
+      {
+        id: 24,
+        section: "prep",
+        tag: "4. Nước trà nhài",
+        q: "Định lượng 1 phần Trà nhài, nhiệt độ nước và thời gian ủ?",
+        options: [
+          "100g (1 túi) + 2500g nước 70°C + 1500g đá, mở nắp ủ 5 phút",
+          "100g (2 túi) + 2800g nước 90°C + 1200g đá, đậy nắp ủ 8 phút",
+          "100g (2 túi) + 3000g nước 90°C + 100g siro, ủ 10 phút",
+          "50g (1 túi) + 1250g nước 70°C + 750g đá, ủ 5 phút"
+        ],
+        answer: 0,
+        exp: "1 phần Trà nhài: 100g (1 túi) + 2500g nước 70°C + 1500g đá, mở nắp ủ 5 phút, lọc tự nhiên 30s không ép lá."
+      },
+
+      // 5. Hồng trà Ruby
+      {
+        id: 25,
+        section: "prep",
+        tag: "5. Hồng trà Ruby",
+        q: "Định lượng 1 phần Hồng trà Ruby gồm những gì?",
+        options: [
+          "100g (2 túi) + 3000g nước 90°C + 100g siro đường nâu",
+          "100g (1 túi) + 2500g nước 70°C + 1500g đá",
+          "100g (2 túi) + 2800g nước 90°C + 1200g đá",
+          "50g (1 túi) + 1500g nước 90°C + 50g siro đường nâu"
+        ],
+        answer: 0,
+        exp: "1 phần Hồng trà Ruby: 2 túi (100g) trà + 3000g nước 90°C + 100g siro đường nâu."
+      },
+      {
+        id: 26,
+        section: "prep",
+        tag: "5. Hồng trà Ruby",
+        q: "Thao tác ủ đúng của Hồng trà Ruby là gì?",
+        options: [
+          "Đậy nắp ủ 10 phút ở 90°C (5 phút mở nắp khuấy lại 1 lần)",
+          "Mở nắp ủ 5 phút ở 70°C",
+          "Đậy nắp kín ủ 8 phút không được mở nắp",
+          "Đậy nắp ủ 15 phút ở 80°C"
+        ],
+        answer: 0,
+        exp: "Khuấy 2 vòng thuận/ngược kim đồng hồ, đậy nắp ủ 10 phút (5 phút mở nắp khuấy lại 1 lần), lọc tự nhiên 30s không ép lá."
+      },
+
+      // 6. Trà sữa
+      {
+        id: 27,
+        section: "prep",
+        tag: "6. Trà sữa",
+        q: "Tỷ lệ pha Trà sữa (nước Hồng trà : bột pha trà sữa) là?",
+        options: ["3 : 1", "2 : 1", "4 : 1", "10 : 3"],
+        answer: 0,
+        exp: "Hồng trà : bột pha trà sữa = 3 : 1, bảo quản thùng giữ nhiệt 6 giờ."
+      },
+      {
+        id: 28,
+        section: "prep",
+        tag: "6. Trà sữa",
+        q: "Định lượng 1 phần Trà sữa (ước tính ~11 cốc lớn) gồm bao nhiêu Hồng trà và bột?",
+        options: ["2000g hồng trà + 666g bột", "4000g hồng trà + 1333g bột", "1000g hồng trà + 333g bột", "2000g hồng trà + 500g bột"],
+        answer: 0,
+        exp: "1 phần Trà sữa (~11 cốc): 2000g nước hồng trà + 666g bột trà sữa."
+      },
+      {
+        id: 29,
+        section: "prep",
+        tag: "6. Trà sữa",
+        q: "Khi hết trà sữa và phải pha cốc đơn 240ml, công thức chuẩn là?",
+        options: ["180ml hồng trà + 60g bột trà sữa", "140ml hồng trà + 45g bột trà sữa", "200ml hồng trà + 50g bột trà sữa", "160ml hồng trà + 40g bột trà sữa"],
+        answer: 0,
+        exp: "180ml = 140ml + 45g bột; 240ml = 180ml nước cốt hồng trà + 60g bột trà sữa."
+      },
+
+      // 7. Nước cốt dừa
+      {
+        id: 30,
+        section: "prep",
+        tag: "7. Nước cốt dừa",
+        q: "Tỷ lệ pha Nước cốt dừa (bột sữa dừa : nước nóng : đá viên) là?",
+        options: ["10 : 7 : 3", "10 : 5 : 5", "8 : 6 : 2", "10 : 8 : 2"],
+        answer: 0,
+        exp: "Tỷ lệ 10 : 7 : 3 (1 phần: 500g bột + 350g nước nóng + 150g đá ≈ 16 cốc)."
+      },
+      {
+        id: 31,
+        section: "prep",
+        tag: "7. Nước cốt dừa",
+        q: "Thời gian bảo quản của Nước cốt dừa (và cả Nước cốt sữa) là?",
+        options: ["6 giờ trong ca đong/giữ nhiệt, 12 giờ trong tủ lạnh", "18 giờ trong tủ lạnh", "6 giờ duy nhất", "3 ngày trong tủ lạnh"],
+        answer: 0,
+        exp: "Cả Nước cốt dừa và Nước cốt sữa đều giữ được 6h ở ca/thùng giữ nhiệt và 12h trong tủ lạnh."
+      },
+      {
+        id: 32,
+        section: "prep",
+        tag: "7. Nước cốt dừa",
+        q: "Khi pha riêng 1 cốc Nước cốt dừa với mứt hoa quả, thứ tự nào để tránh vón cục do axit?",
+        options: [
+          "Bột tan hết → cho đá vào trước → cho mứt hoa quả vào sau",
+          "Cho mứt hoa quả trước → cho bột → cho nước nóng",
+          "Trộn chung mứt và bột trước khi thêm nước",
+          "Không cần thứ tự"
+        ],
+        answer: 0,
+        exp: "Sau khi bột tan hết trong nước nóng, cho đá vào trước rồi mới cho mứt hoa quả sau để tránh vón cục do gặp axit."
+      },
+
+      // 8. Nước cốt sữa
+      {
+        id: 33,
+        section: "prep",
+        tag: "8. Nước cốt sữa",
+        q: "Định lượng 1 phần Nước cốt sữa (~25 cốc) gồm bao nhiêu bột trà sữa, nước nóng, đá?",
+        options: ["1000g bột + 700g nước nóng + 300g đá", "500g bột + 350g nước nóng + 150g đá", "2000g bột + 1400g nước nóng + 600g đá", "1000g bột + 500g nước nóng + 500g đá"],
+        answer: 0,
+        exp: "1 phần Nước cốt sữa (tỷ lệ 10:7:3): 1000g bột + 700g nước nóng + 300g đá."
+      },
+      {
+        id: 34,
+        section: "prep",
+        tag: "8. Nước cốt sữa",
+        q: "Khi gần đóng cửa phải pha cốc đơn 180ml nước cốt sữa đậm đặc, cần bao nhiêu sữa bột (với 80ml nước nóng)?",
+        options: ["40g sữa bột", "30g sữa bột", "45g sữa bột", "50g sữa bột"],
+        answer: 0,
+        exp: "160ml = 30g sữa bột; 180ml = 40g sữa bột; 190ml = 45g sữa bột (đun nóng 80ml nước khuấy đều)."
+      },
+
+      // 9. Trà Ô Long
+      {
+        id: 35,
+        section: "prep",
+        tag: "9. Trà Ô Long",
+        q: "Tỷ lệ pha Trà Ô Long (trà : nước nóng 90°C : đá) là?",
+        options: ["1 : 28 : 12", "1 : 25 : 15", "1 : 1 : 30", "1 : 20 : 10"],
+        answer: 0,
+        exp: "Trà Ô Long : nước nóng (90°C) : đá = 1 : 28 : 12."
+      },
+      {
+        id: 36,
+        section: "prep",
+        tag: "9. Trà Ô Long",
+        q: "Định lượng 1 phần Trà Ô Long và lưu ý quan trọng khi ủ là gì?",
+        options: [
+          "2 túi (100g) + 2800g nước 90°C + 1200g đá; đậy nắp kín 8 phút, không mở nắp",
+          "1 túi (50g) + 1400g nước 90°C + 600g đá; mở nắp 5 phút",
+          "2 túi (100g) + 3000g nước 90°C + 100g siro; ủ 10 phút",
+          "2 túi (100g) + 2500g nước 70°C + 1500g đá; 5 phút khuấy 1 lần"
+        ],
+        answer: 0,
+        exp: "1 phần: 2 túi (100g) + 2800g nước 90°C + 1200g đá. Bắt buộc đậy nắp kín ủ 8 phút, không mở nắp."
+      },
+
+      // 10. Nước Matcha
+      {
+        id: 37,
+        section: "prep",
+        tag: "10. Nước Matcha",
+        q: "Định lượng 1 phần Nước Matcha, thời gian xay máy sinh tố và HSD là?",
+        options: [
+          "100g bột + 300g nước lọc, xay 13 giây, 12h tủ mát",
+          "100g bột + 500g nước lọc, xay 15 giây, 6h tủ mát",
+          "200g bột + 600g nước lọc, xay 10 giây, 12h tủ mát",
+          "100g bột + 300g nước lọc, xay 20 giây, 18h tủ mát"
+        ],
+        answer: 0,
+        exp: "1 phần Nước Matcha: 100g bột + 300g nước lọc, xay 13 giây, lọc vào ca 2,5L, bảo quản 12h tủ mát (hủy cuối ngày)."
+      },
+
+      // 11. Thạch nho
+      {
+        id: 38,
+        section: "prep",
+        tag: "11. Thạch nho",
+        q: "Tỷ lệ Thạch nho (bột pudding : nước cốt nho : siro đường : nước nóng) là?",
+        options: ["1 : 1,6 : 0,3 : 10", "1 : 2 : 0,7 : 5", "1 : 1,5 : 0,5 : 8", "1 : 2 : 0,5 : 10"],
+        answer: 0,
+        exp: "Thạch nho: 1 : 1,6 : 0,3 : 10."
+      },
+      {
+        id: 39,
+        section: "prep",
+        tag: "11. Thạch nho",
+        q: "Định lượng 1 phần Thạch nho (ước tính ~38 cốc latte nho ít calo) gồm những gì?",
+        options: [
+          "300g pudding + 480g cốt/siro nho + 90g đường/siro + 3000g nước nóng",
+          "300g pudding + 600g trà xanh + 210g đường + 1500g nước nóng",
+          "150g pudding + 240g cốt nho + 45g siro + 1500g nước nóng",
+          "100g pudding + 160g cốt nho + 30g siro + 1000g nước nóng"
+        ],
+        answer: 0,
+        exp: "1 phần Thạch nho (~38 cốc): 300g pudding, 480g nước cốt/siro nho, 90g siro đường, 3000g nước nóng."
+      },
+
+      // Câu tổng hợp HSD trà ủ
+      {
+        id: 40,
+        section: "prep",
+        tag: "Tổng hợp HSD",
+        q: "Cả 3 loại nước cốt trà (Trà nhài, Hồng trà Ruby, Trà Ô Long) bảo quản tối đa bao lâu?",
+        options: ["6 giờ trong thùng giữ nhiệt", "4 giờ trong thùng giữ nhiệt", "12 giờ trong tủ lạnh", "18 giờ trong tủ lạnh"],
+        answer: 0,
+        exp: "Tất cả nước cốt trà ủ đều bảo quản 6 giờ trong thùng giữ nhiệt và đổ bỏ khi hết giờ."
       }
     ];
 
     const CHEATSHEET = [
       {
-        cat: "tea",
-        title: "Trà hoa nhài",
-        tag: "HSD: 6 giờ",
+        cat: "note",
+        title: "Lắc cốc & Pha nóng / lạnh",
+        tag: "Thao tác cốc",
         lines: [
-          "Tỷ lệ (trà : nước nóng : đá) = <strong>1 : 25 : 15</strong>",
-          "Nhiệt độ <strong>70°C</strong>, mở nắp ủ <strong>5 phút</strong>.",
-          "1 phần = 100g trà + 2500g nước 70°C + 1500g đá."
+          "<strong>Lắc cốc chữ X:</strong> Vỗ màng ép, đáy hướng lên trên, giữ chữ X lắc mạnh <strong>6 ~ 10 lần</strong>.",
+          "<strong>Lạnh bình thường:</strong> Đá đầy miệng cốc, nước cách miệng <strong>0,5cm</strong>.",
+          "<strong>Ít đá:</strong> Đá ngang <strong>logo Bingxue</strong>, nước cách miệng <strong>0,5cm</strong>.",
+          "<strong>Không đá:</strong> Nước cách miệng <strong>0,5cm</strong>.",
+          "<strong>Nóng (cốc giấy):</strong> 30-50ml nước lọc trước → nước nóng cách miệng 0,5cm (trừ trà xanh nhài nóng dùng toàn bộ nước nóng)."
         ]
       },
       {
-        cat: "tea",
-        title: "Hồng trà Ruby",
-        tag: "HSD: 6 giờ",
+        cat: "note",
+        title: "Định lượng Topping, Nước đá & Sai số",
+        tag: "Chuẩn quầy",
         lines: [
-          "Tỷ lệ (trà : siro đường nâu : nước nóng) = <strong>1 : 1 : 30</strong>",
-          "Nhiệt độ <strong>90°C</strong>, đậy nắp ủ <strong>10 phút</strong> (5 phút khuấy 1 lần).",
-          "1 phần = 100g (2 túi) trà + 3000g nước 90°C + 100g siro nâu."
+          "<strong>Trà sữa / Kem / Trà:</strong> 1 thìa gạt thạch dừa (25g), 1 thìa gạt trân châu (40g), 1 thìa to thạch trà (40g).",
+          "<strong>Trà hoa quả / Dừa:</strong> 1 thìa gạt thạch dừa (25g), 1 thìa to thạch trà (40g).",
+          "<strong>Mứt chanh leo, đào cô đặc, mứt dâu, thạch dừa:</strong> 1 thìa gạt = <strong>25g ± 2g</strong>.",
+          "<strong>Trân châu đường đen:</strong> 1 thìa gạt = <strong>80g</strong>; 1 thìa đầy = <strong>100g ± 5g</strong>.",
+          "<strong>Thạch trà xanh:</strong> 1 thìa lớn = <strong>80g ± 5g</strong>.",
+          "<strong>Nước đá:</strong> Nửa xô đá viên vào ca đong <strong>2,5L</strong> + nước lọc.",
+          "<strong>Sai số nước/đá:</strong> ≤500g <strong>±5g</strong> | >500g <strong>±10g</strong> | >3000g <strong>±50g</strong>."
         ]
       },
       {
-        cat: "tea",
-        title: "Trà Ô Long",
-        tag: "HSD: 6 giờ",
+        cat: "prep",
+        title: "1. Kem Nguyên vị / Matcha",
+        tag: "HSD: Lạnh 18h",
         lines: [
-          "Tỷ lệ (trà : nước nóng : đá) = <strong>1 : 28 : 12</strong>",
-          "Nhiệt độ <strong>90°C</strong>, đậy nắp kín ủ <strong>8 phút</strong>.",
-          "1 phần = 100g (2 túi) trà + 2800g nước 90°C + 1200g đá."
+          "Tỷ lệ bột : nước = <strong>3 : 8</strong>. 1 phần = 3000g bột + 8000g nước lọc.",
+          "Khuấy 5 phút → đậy nắp ủ <strong>20 phút</strong> → khuấy lại lọc vào máy. Xi lanh rỗng không ít hơn 4000g nước."
         ]
       },
       {
-        cat: "jelly",
-        title: "Trân châu đường đen",
-        tag: "Giữ ấm 35°C • 6 giờ",
-        lines: [
-          "Tỷ lệ (trân châu : siro đường nâu) = <strong>1 : 0,3</strong>",
-          "Nấu tự động <strong>25 phút</strong> → tự ủ <strong>20 phút</strong> → rửa nước lọc 5 lần.",
-          "Sau 2h, cứ 30 phút thêm 60ml nước nóng / 1000g trân châu."
-        ]
-      },
-      {
-        cat: "jelly",
-        title: "Thạch trà",
+        cat: "prep",
+        title: "2. Thạch trà & 11. Thạch nho",
         tag: "Lạnh 3 ngày • Thường 12h",
         lines: [
-          "Tỷ lệ (pudding : trà xanh : siro đường : nước nóng) = <strong>1 : 2 : 0,7 : 5</strong>",
-          "1 phần = 300g pudding + 600g trà xanh + 210g đường + 1500g nước nóng."
+          "<strong>Thạch trà (1:2:0,7:5):</strong> 1 phần (~32 cốc) = 300g pudding + 600g trà xanh + 210g đường/siro + 1500g nước nóng.",
+          "<strong>Thạch nho (1:1,6:0,3:10):</strong> 1 phần (~38 cốc) = 300g pudding + 480g cốt/siro nho + 90g đường/siro + 3000g nước nóng."
         ]
       },
       {
-        cat: "jelly",
-        title: "Thạch nho",
-        tag: "Lạnh 3 ngày • Thường 12h",
+        cat: "prep",
+        title: "3. Trân châu đường đen",
+        tag: "Giữ ấm 35°C • 6h",
         lines: [
-          "Tỷ lệ (pudding : cốt nho : siro đường : nước nóng) = <strong>1 : 1,6 : 0,3 : 10</strong>",
-          "1 phần = 300g pudding + 480g siro nho + 90g đường + 3000g nước nóng."
+          "Tỷ lệ trân châu : siro đường nâu = <strong>1 : 0,3</strong>. 1 phần (~23 cốc) = 1000g + 300g + 2500g nước nóng.",
+          "Nấu <strong>25 phút</strong> (mỗi 5p khuấy) → ủ <strong>20 phút</strong> → lọc nước lọc <strong>5 lần</strong>. Sau 2h: cứ 30p thêm <strong>60ml</strong> nước nóng/1000g."
         ]
       },
       {
-        cat: "milk",
-        title: "Kem Nguyên vị / Kem Matcha",
-        tag: "Lạnh 18 giờ",
+        cat: "prep",
+        title: "4. Trà nhài • 5. Hồng trà Ruby • 9. Trà Ô Long",
+        tag: "HSD: 6 giờ",
         lines: [
-          "Tỷ lệ (bột kem : nước lọc) = <strong>3 : 8</strong>",
-          "Khuấy 5 phút → đậy nắp ủ <strong>20 phút</strong> → khuấy lại và lọc."
+          "<strong>Trà nhài (1:25:15):</strong> 100g (1 túi) + 2500g nước <strong>70°C</strong> + 1500g đá (mở nắp ủ <strong>5p</strong>).",
+          "<strong>Hồng trà Ruby:</strong> 100g (2 túi) + 3000g nước <strong>90°C</strong> + 100g siro nâu (đậy nắp ủ <strong>10p</strong>, 5p khuấy 1 lần).",
+          "<strong>Trà Ô Long (1:28:12):</strong> 100g (2 túi) + 2800g nước <strong>90°C</strong> + 1200g đá (đậy nắp kín <strong>8p</strong>, không mở nắp)."
         ]
       },
       {
-        cat: "milk",
-        title: "Trà sữa / Cốt dừa / Cốt sữa / Matcha",
+        cat: "prep",
+        title: "6. Trà sữa • 7. Cốt dừa • 8. Cốt sữa • 10. Matcha",
         tag: "6h - 12h",
         lines: [
-          "<strong>Trà sữa:</strong> Hồng trà : bột = <strong>3 : 1</strong> (6 giờ).",
-          "<strong>Nước cốt dừa & cốt sữa:</strong> bột : nước nóng : đá = <strong>10 : 7 : 3</strong> (6h ca / 12h lạnh).",
+          "<strong>Trà sữa (3:1):</strong> 2000g hồng trà + 666g bột (~11 cốc, 6h). Đơn: 180ml = 140/45g; 240ml = 180/60g.",
+          "<strong>Nước cốt dừa (10:7:3):</strong> 500g bột + 350g nóng + 150g đá (~16 cốc, 6h ca / 12h lạnh). Cho đá trước mứt sau.",
+          "<strong>Nước cốt sữa (10:7:3):</strong> 1000g bột + 700g nóng + 300g đá (~25 cốc, 6h ca / 12h lạnh). Đơn: 160ml=30g; 180ml=40g; 190ml=45g.",
           "<strong>Nước Matcha:</strong> 100g bột + 300g nước lọc, xay <strong>13s</strong> (12h tủ mát)."
-        ]
-      },
-      {
-        cat: "topping",
-        title: "Định lượng & Thao tác lắc cốc",
-        tag: "Chuẩn quán",
-        lines: [
-          "Lắc cốc chữ X (đáy hướng lên): <strong>6 ~ 10 lần</strong>.",
-          "Đá lạnh: bình thường đầy miệng / ít đá ngang logo Bingxue; đổ nước cách miệng 0,5cm.",
-          "Thạch dừa & mứt: 1 thìa gạt = <strong>25g ± 2g</strong>. Thạch trà xanh: 1 thìa lớn = <strong>80g ± 5g</strong>.",
-          "Trân châu đường đen: 1 thìa gạt = <strong>80g</strong>, 1 thìa đầy = <strong>100g ± 5g</strong>."
         ]
       }
     ];
 
-    // State lưu trữ trong localStorage
-    const STORE_BEST = "bingxue_best_streak";
-    const STORE_WRONG = "bingxue_wrong_ids";
+    const STORE_BEST = "bingxue_best_streak_v2";
+    const STORE_WRONG = "bingxue_wrong_ids_v2";
 
     let streak = 0;
     let bestStreak = Number(localStorage.getItem(STORE_BEST) || 0);
     let wrongIds = JSON.parse(localStorage.getItem(STORE_WRONG) || "[]");
 
-    let currentMode = "quick";
+    let currentMode = "all";
     let pool = [];
     let currentIdx = 0;
     let score = 0;
@@ -934,12 +1090,11 @@
     let timerId = null;
     let timeLeft = 60;
     let answered = false;
+    let currentCorrectDisplayIdx = 0;
 
-    // DOM elements
     const uiStreak = document.getElementById("ui-streak");
     const uiBest = document.getElementById("ui-best");
     const uiWrongCount = document.getElementById("ui-wrong-count");
-    const totalQ = document.getElementById("total-q");
 
     const tabHome = document.getElementById("tab-home");
     const tabQuiz = document.getElementById("tab-quiz");
@@ -950,6 +1105,7 @@
     const quizTimer = document.getElementById("quiz-timer");
     const quizProgressText = document.getElementById("quiz-progress-text");
     const progressFill = document.getElementById("progress-fill");
+    const questionBadge = document.getElementById("question-badge");
     const questionText = document.getElementById("question-text");
     const optionsContainer = document.getElementById("options-container");
     const feedbackBox = document.getElementById("feedback-box");
@@ -959,7 +1115,6 @@
       uiStreak.textContent = streak;
       uiBest.textContent = bestStreak;
       uiWrongCount.textContent = wrongIds.length;
-      totalQ.textContent = QUESTIONS.length;
     }
 
     function saveWrongIds() {
@@ -1013,9 +1168,12 @@
         }
         pool = shuffle(wrongPool);
         quizModeLabel.textContent = "Chữa câu sai";
-      } else if (mode === "quick") {
-        pool = shuffle(QUESTIONS).slice(0, 10);
-        quizModeLabel.textContent = "Luyện nhanh 10 câu";
+      } else if (mode === "note") {
+        pool = shuffle(QUESTIONS.filter(q => q.section === "note"));
+        quizModeLabel.textContent = "Lưu ý & Topping";
+      } else if (mode === "prep") {
+        pool = shuffle(QUESTIONS.filter(q => q.section === "prep"));
+        quizModeLabel.textContent = "Nguyên liệu sơ chế";
       } else if (mode === "speed60") {
         pool = shuffle(QUESTIONS);
         quizModeLabel.textContent = "⚡ Chế độ 60 giây";
@@ -1033,12 +1191,10 @@
         }, 1000);
       } else {
         pool = shuffle(QUESTIONS);
-        quizModeLabel.textContent = "Toàn bộ bộ đề";
+        quizModeLabel.textContent = "Luyện tổng hợp";
       }
 
-      if (mode !== "speed60") {
-        quizTimer.classList.add("hidden");
-      }
+      if (mode !== "speed60") quizTimer.classList.add("hidden");
 
       tabHome.classList.add("hidden");
       tabCheat.classList.add("hidden");
@@ -1083,23 +1239,30 @@
       quizProgressText.textContent = `Câu ${currentIdx + 1}/${totalDisplay}`;
       const pct = currentMode === "speed60"
         ? ((60 - timeLeft) / 60) * 100
-        : ((currentIdx) / pool.length) * 100;
+        : (currentIdx / pool.length) * 100;
       progressFill.style.width = `${Math.min(100, pct)}%`;
 
-      questionText.innerHTML = `<span style="font-size:12px; color:var(--primary); display:block; margin-bottom:4px;">[${item.cat}]</span>${item.q}`;
+      questionBadge.textContent = item.tag;
+      questionBadge.className = item.section === "note" ? "q-badge note" : "q-badge";
+      questionText.textContent = item.q;
       optionsContainer.innerHTML = "";
 
+      // Đảo vị trí đáp án A/B/C/D ngẫu nhiên mỗi lần hiển thị
+      const mapped = item.options.map((text, origIdx) => ({ text, isCorrect: origIdx === item.answer }));
+      const shuffledOpts = shuffle(mapped);
+      currentCorrectDisplayIdx = shuffledOpts.findIndex(o => o.isCorrect);
+
       const letters = ["A", "B", "C", "D"];
-      item.options.forEach((opt, idx) => {
+      shuffledOpts.forEach((opt, displayIdx) => {
         const btn = document.createElement("button");
         btn.className = "option-btn";
-        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt}</span>`;
-        btn.addEventListener("click", () => selectAnswer(idx, btn));
+        btn.innerHTML = `<span class="opt-letter">${letters[displayIdx]}</span><span>${opt.text}</span>`;
+        btn.addEventListener("click", () => selectAnswer(displayIdx, btn));
         optionsContainer.appendChild(btn);
       });
     }
 
-    function selectAnswer(idx, clickedBtn) {
+    function selectAnswer(displayIdx, clickedBtn) {
       if (answered) return;
       answered = true;
 
@@ -1107,7 +1270,7 @@
       const allBtns = optionsContainer.querySelectorAll(".option-btn");
       allBtns.forEach(b => b.disabled = true);
 
-      const isCorrect = idx === item.answer;
+      const isCorrect = displayIdx === currentCorrectDisplayIdx;
       if (isCorrect) {
         clickedBtn.classList.add("correct");
         score++;
@@ -1124,11 +1287,9 @@
         feedbackBox.innerHTML = `<strong>Chính xác! 🔥 (+1 Streak)</strong><br>${item.exp}`;
       } else {
         clickedBtn.classList.add("wrong");
-        allBtns[item.answer].classList.add("correct");
+        allBtns[currentCorrectDisplayIdx].classList.add("correct");
         streak = 0;
-        if (!wrongIds.includes(item.id)) {
-          wrongIds.push(item.id);
-        }
+        if (!wrongIds.includes(item.id)) wrongIds.push(item.id);
         saveWrongIds();
 
         feedbackBox.className = "feedback-box bad";
@@ -1174,20 +1335,18 @@
       } else if (acc >= 70) {
         emoji.textContent = "🎉";
         title.textContent = "Khá tốt đó!";
-        sub.textContent = "Chỉ còn vài câu hơi nhầm xíu thôi, bấm ôn câu sai là ngon ngay.";
+        sub.textContent = "Chỉ còn vài câu hơi nhầm xíu, bấm Ôn câu sai là ngon ngay.";
       } else {
         emoji.textContent = "💪";
         title.textContent = "Cố lên chút nữa nha!";
-        sub.textContent = "Xem lại bảng Tóm tắt nhanh rồi thử lại 1 vòng nữa nhé.";
+        sub.textContent = "Xem lại bảng Tóm tắt nhanh rồi thử thêm 1 vòng nhé.";
       }
     }
 
-    // Render Cheat Sheet
-    function renderCheatsheet(cat = "all") {
+    function renderCheatsheet(cat = "note") {
       const container = document.getElementById("note-list");
       container.innerHTML = "";
-      const list = cat === "all" ? CHEATSHEET : CHEATSHEET.filter(x => x.cat === cat);
-      list.forEach(item => {
+      CHEATSHEET.filter(x => x.cat === cat).forEach(item => {
         const div = document.createElement("div");
         div.className = "note-item";
         div.innerHTML = `
@@ -1206,9 +1365,8 @@
       });
     });
 
-    // Init
     updateStatsUI();
-    renderCheatsheet("all");
+    renderCheatsheet("note");
   </script>
 </body>
 </html>
