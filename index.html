@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Công Thức Bingxue</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff6f2 0%, #ffeef4 50%, #f0f9ff 100%);
+      --card-bg: #ffffff;
+      --primary: #ff6b4a;
+      --primary-hover: #f25533;
+      --primary-soft: #fff0eb;
+      --secondary: #4a90e2;
+      --accent: #ffb703;
+      --success: #2ec4b6;
+      --success-bg: #e7f9f7;
+      --danger: #ef476f;
+      --danger-bg: #fdecef;
+      --text-main: #2d3142;
+      --text-muted: #6c757d;
+      --border: #f1e4e0;
+      --shadow: 0 12px 32px rgba(255, 107, 74, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      padding: 18px 14px 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .badge-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 2px solid #ffd8ce;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 10px rgba(255, 107, 74, 0.08);
+    }
+
+    .header h1 {
+      font-size: 26px;
+      color: #2b2d42;
+      letter-spacing: -0.3px;
+    }
+
+    .header p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-pill {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 10px 12px;
+      text-align: center;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    .stat-pill .label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .stat-pill .value {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--text-main);
+    }
+
+    .stat-pill.streak .value { color: #ff6b4a; }
+    .stat-pill.best .value { color: #f59e0b; }
+    .stat-pill.wrong .value { color: #ef476f; }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(255, 107, 74, 0.28);
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid #ffe8e2;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Home / Menu */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .mode-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .mode-card {
+      border: 2px solid #f4e7e3;
+      border-radius: 18px;
+      padding: 16px;
+      background: #fffdfb;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 18px rgba(255, 107, 74, 0.12);
+    }
+
+    .mode-card .icon {
+      font-size: 26px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .mode-card h3 {
+      font-size: 16px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .mode-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Quiz Top Bar */
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .timer-chip {
+      background: #fff3cd;
+      color: #b45309;
+    }
+
+    .timer-chip.urgent {
+      background: var(--danger-bg);
+      color: var(--danger);
+      animation: pulse 0.8s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #f5ebe8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff9f1c, #ff6b4a);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 15px;
+      border: 2px solid #f0e6e3;
+      background: #fff;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #fff9f7;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #0f766e;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #be123c;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: #f6eeec;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      font-size: 14px;
+      line-height: 1.5;
+      border: 1.5px solid transparent;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-bg);
+      border-color: #99e9e1;
+      color: #115e59;
+    }
+
+    .feedback-box.bad {
+      background: var(--danger-bg);
+      border-color: #f9b8c7;
+      color: #9f1239;
+    }
+
+    .quiz-actions {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(255, 107, 74, 0.25);
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-ghost {
+      background: #f6eeec;
+      color: var(--text-main);
+    }
+
+    .btn-ghost:hover { background: #ede0dc; }
+
+    /* Result Screen */
+    .result-box {
+      text-align: center;
+      padding: 12px 4px;
+    }
+
+    .result-emoji {
+      font-size: 52px;
+      margin-bottom: 6px;
+    }
+
+    .result-box h2 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .result-box p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .result-stat {
+      background: #fff8f6;
+      border: 1.5px solid #f5e1db;
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .result-stat .num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .result-stat .lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Cheat Sheet */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-pill {
+      border: 1.5px solid #f0e2de;
+      background: #fff;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: #2d3142;
+      color: #fff;
+      border-color: #2d3142;
+    }
+
+    .note-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .note-item {
+      border: 1.5px solid #f3e6e2;
+      border-radius: 16px;
+      padding: 14px;
+      background: #fffdfb;
+    }
+
+    .note-item h4 {
+      font-size: 15px;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .note-tag {
+      font-size: 11px;
+      background: #eef6ff;
+      color: #2563eb;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .note-item ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #3f4456;
+      line-height: 1.55;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: #8c93a3;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="badge-title">🧋 Bingxue Quiz • Học Nhanh Nhớ Lâu</div>
+      <h1>Ôn Tập Công Thức Pha Chế</h1>
+      <p>Chọn chế độ học, giữ chuỗi Streak và thử thách 60 giây siêu tốc!</p>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat-pill streak">
+        <div class="label">🔥 Streak hiện tại</div>
+        <div class="value" id="ui-streak">0</div>
+      </div>
+      <div class="stat-pill best">
+        <div class="label">🏆 Kỷ lục</div>
+        <div class="value" id="ui-best">0</div>
+      </div>
+      <div class="stat-pill wrong">
+        <div class="label">📌 Cần ôn lại</div>
+        <div class="value" id="ui-wrong-count">0</div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="home">🎮 Chọn chế độ</button>
+      <button class="tab-btn" data-tab="cheatsheet">📋 Tóm tắt nhanh</button>
+      <button class="tab-btn" id="btn-review-wrong" data-tab="review">🩹 Ôn câu sai</button>
+    </nav>
+
+    <!-- HOME TAB -->
+    <main class="card" id="tab-home">
+      <h2 style="font-size:18px; margin-bottom:4px;">Hôm nay muốn luyện kiểu gì nào?</h2>
+      <p style="font-size:13.5px; color:var(--text-muted);">Tổng cộng có <strong id="total-q">0</strong> câu bám sát tài liệu sơ chế & pha chế.</p>
+
+      <div class="mode-grid">
+        <button class="mode-card" onclick="startQuiz('quick')">
+          <span class="icon">✨</span>
+          <h3>Luyện nhanh 10 câu</h3>
+          <p>Trộn ngẫu nhiên tỷ lệ, nhiệt độ ủ, thời gian bảo quản và định lượng topping.</p>
+        </button>
+
+        <button class="mode-card" onclick="startQuiz('speed60')">
+          <span class="icon">⏱️</span>
+          <h3>Chế độ 60 giây</h3>
+          <p>Trả lời càng nhanh càng tốt trong 60s để cày điểm & giữ streak cháy máy!</p>
+        </button>
+
+        <button class="mode-card" onclick="startQuiz('all')">
+          <span class="icon">📚</span>
+          <h3>Ôn toàn bộ bộ đề</h3>
+          <p>Làm hết tất cả câu hỏi một lượt để chắc chắn không sót phần nào.</p>
+        </button>
+
+        <button class="mode-card" onclick="startQuiz('wrong')">
+          <span class="icon">🩹</span>
+          <h3>Chữa câu hay sai</h3>
+          <p>Chỉ luyện lại những câu bạn từng chọn nhầm (tự lưu trên máy).</p>
+        </button>
+      </div>
+    </main>
+
+    <!-- QUIZ TAB -->
+    <main class="card hidden" id="tab-quiz">
+      <div class="quiz-top">
+        <span class="chip" id="quiz-mode-label">Chế độ: Luyện nhanh</span>
+        <span class="chip timer-chip hidden" id="quiz-timer">⏱ 60s</span>
+        <span class="chip" style="background:#eef6ff; color:#2563eb;" id="quiz-progress-text">Câu 1/10</span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="question-text" id="question-text">Đang tải câu hỏi...</div>
+      <div class="options" id="options-container"></div>
+
+      <div class="feedback-box hidden" id="feedback-box"></div>
+
+      <div class="quiz-actions">
+        <button class="btn btn-ghost" onclick="exitQuiz()">← Về menu</button>
+        <button class="btn btn-primary hidden" id="next-btn" onclick="nextQuestion()">Câu tiếp theo →</button>
+      </div>
+    </main>
+
+    <!-- RESULT TAB -->
+    <main class="card hidden" id="tab-result">
+      <div class="result-box">
+        <div class="result-emoji" id="res-emoji">🎉</div>
+        <h2 id="res-title">Hoàn thành rồi!</h2>
+        <p id="res-subtitle">Bạn làm tốt lắm, giữ phong độ này nhé!</p>
+
+        <div class="result-stats">
+          <div class="result-stat">
+            <div class="num" id="res-score">0</div>
+            <div class="lbl">Số câu đúng</div>
+          </div>
+          <div class="result-stat">
+            <div class="num" id="res-acc">0%</div>
+            <div class="lbl">Độ chính xác</div>
+          </div>
+          <div class="result-stat">
+            <div class="num" id="res-streak">0</div>
+            <div class="lbl">Streak cao nhất</div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="restartLastMode()">Chơi lại lượt nữa 🔄</button>
+          <button class="btn btn-ghost" onclick="switchTab('home')">Về trang chính</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- CHEATSHEET TAB -->
+    <main class="card hidden" id="tab-cheatsheet">
+      <h2 style="font-size:18px; margin-bottom:10px;">Bảng tóm tắt dễ nhớ</h2>
+      <div class="filter-row" id="cheat-filters">
+        <button class="filter-pill active" data-cat="all">Tất cả</button>
+        <button class="filter-pill" data-cat="tea">Nhóm trà ủ</button>
+        <button class="filter-pill" data-cat="jelly">Thạch & Trân châu</button>
+        <button class="filter-pill" data-cat="milk">Kem & Cốt sữa</button>
+        <button class="filter-pill" data-cat="topping">Topping & Thao tác</button>
+      </div>
+      <div class="note-list" id="note-list"></div>
+    </main>
+
+    <div class="footer-note">Tự động lưu Kỷ lục Streak & Câu cần ôn bằng trình duyệt • Sẵn sàng đẩy lên GitHub Pages</div>
+  </div>
+
+  <script>
+    // Bộ câu hỏi chuẩn theo tài liệu PDF Bingxue
+    const QUESTIONS = [
+      {
+        id: 1,
+        cat: "Thao tác",
+        q: "Khi lắc cốc hình chữ X sau khi niêm phong màng ép, cần lắc mạnh bao nhiêu lần?",
+        options: ["3 ~ 5 lần", "6 ~ 10 lần", "12 ~ 15 lần", "15 ~ 20 lần"],
+        answer: 1,
+        exp: "Vỗ lên màng ép miệng cốc, lắc hình chữ X (đáy hướng lên trên) mạnh 6 ~ 10 lần đến khi trộn đều."
+      },
+      {
+        id: 2,
+        cat: "Thao tác",
+        q: "Khi pha đồ uống lạnh loại 'Ít đá', đổ đá đến mức nào?",
+        options: ["Đầy miệng cốc", "Ngang logo Bingxue", "Một nửa cốc", "Cách miệng cốc 2cm"],
+        answer: 1,
+        exp: "Đá bình thường: đầy miệng cốc. Ít đá: ngang logo Bingxue. Sau đó thêm nước cách miệng cốc 0,5cm."
+      },
+      {
+        id: 3,
+        cat: "Thao tác",
+        q: "Khi pha đồ uống nóng (trừ trà xanh nhài nóng), bước đầu tiên cho khoảng bao nhiêu nước lọc?",
+        options: ["10 - 20ml", "30 - 50ml", "80 - 100ml", "120 - 150ml"],
+        answer: 1,
+        exp: "Uống nóng: cho khoảng 30-50ml nước lọc trước rồi cho nước nóng vào cách miệng cốc 0,5cm."
+      },
+      {
+        id: 4,
+        cat: "Topping",
+        q: "Định lượng 1 thìa gạt thạch dừa là bao nhiêu gam?",
+        options: ["15g ± 2g", "25g ± 2g", "40g ± 2g", "50g ± 2g"],
+        answer: 1,
+        exp: "Thạch dừa 1 thìa gạt = 25g ± 2g (giống mứt chanh leo, đào cô đặc, mứt dâu tây)."
+      },
+      {
+        id: 5,
+        cat: "Topping",
+        q: "Định lượng 1 thìa gạt trân châu đường đen là bao nhiêu, và 1 thìa đầy là bao nhiêu?",
+        options: ["Gạt 40g, đầy 60g", "Gạt 60g, đầy 80g", "Gạt 80g, đầy 100g ± 5g", "Gạt 100g, đầy 120g"],
+        answer: 2,
+        exp: "Trân châu đường đen: 1 thìa gạt = 80g, 1 thìa đầy = 100g ± 5g."
+      },
+      {
+        id: 6,
+        cat: "Topping",
+        q: "Định lượng 1 thìa lớn thạch trà xanh là bao nhiêu gam?",
+        options: ["40g ± 5g", "60g ± 5g", "80g ± 5g", "100g ± 5g"],
+        answer: 2,
+        exp: "Thạch trà xanh: 1 thìa lớn = 80g ± 5g."
+      },
+      {
+        id: 7,
+        cat: "Kem & Sữa",
+        q: "Tỷ lệ pha Kem Nguyên vị / Kem Matcha (bột kem : nước lọc) là bao nhiêu?",
+        options: ["1 : 3", "2 : 5", "3 : 8", "4 : 9"],
+        answer: 2,
+        exp: "Kem vị sữa/matcha : nước lọc = 3 : 8. Ví dụ 1 phần: 3000g bột kem + 8000g nước lọc."
+      },
+      {
+        id: 8,
+        cat: "Kem & Sữa",
+        q: "Kem Nguyên vị / Matcha giữ lạnh được tối đa bao nhiêu giờ?",
+        options: ["6 giờ", "12 giờ", "18 giờ (đổ bỏ cuối ngày)", "24 giờ"],
+        answer: 2,
+        exp: "Kem bảo quản lạnh 18 giờ và đổ bỏ cuối ngày."
+      },
+      {
+        id: 9,
+        cat: "Kem & Sữa",
+        q: "Sau khi khuấy bột kem 5 phút, cần đậy nắp ủ trong bao lâu rồi mới lọc vào máy?",
+        options: ["10 phút", "15 phút", "20 phút", "30 phút"],
+        answer: 2,
+        exp: "Khuấy đều 5 phút → đậy nắp ủ 20 phút → khuấy lại và lọc qua rây vào máy kem."
+      },
+      {
+        id: 10,
+        cat: "Thạch",
+        q: "Thời gian bảo quản của Thạch trà và Thạch nho trong tủ lạnh / nhiệt độ thường là?",
+        options: [
+          "Lạnh 2 ngày, thường 6 giờ",
+          "Lạnh 3 ngày, thường 12 giờ",
+          "Lạnh 5 ngày, thường 18 giờ",
+          "Lạnh 1 ngày, thường 8 giờ"
+        ],
+        answer: 1,
+        exp: "Cả Thạch trà và Thạch nho đều bảo quản tủ lạnh 3 ngày, nhiệt độ thường 12 giờ (hủy cuối ngày)."
+      },
+      {
+        id: 11,
+        cat: "Thạch",
+        q: "Tỷ lệ nguyên liệu Thạch trà (bột pudding : trà xanh : siro đường : nước nóng) là?",
+        options: ["1 : 2 : 0,7 : 5", "1 : 1,6 : 0,3 : 10", "1 : 2 : 1 : 6", "1 : 1 : 0,5 : 5"],
+        answer: 0,
+        exp: "Thạch trà: 1 : 2 : 0,7 : 5 (1 phần = 300g pudding + 600g trà xanh + 210g siro + 1500g nước nóng)."
+      },
+      {
+        id: 12,
+        cat: "Thạch",
+        q: "Tỷ lệ nguyên liệu Thạch nho (bột pudding : nước cốt nho : siro đường : nước nóng) là?",
+        options: ["1 : 2 : 0,7 : 5", "1 : 1,6 : 0,3 : 10", "1 : 1,5 : 0,5 : 8", "1 : 2 : 0,5 : 10"],
+        answer: 1,
+        exp: "Thạch nho: 1 : 1,6 : 0,3 : 10 (1 phần = 300g pudding + 480g cốt nho + 90g siro + 3000g nước nóng)."
+      },
+      {
+        id: 13,
+        cat: "Trân châu",
+        q: "Trân châu đường đen có tỷ lệ (trân châu : siro đường nâu) là bao nhiêu?",
+        options: ["1 : 0,2", "1 : 0,3", "1 : 0,5", "1 : 0,7"],
+        answer: 1,
+        exp: "Trân châu : siro đường nâu = 1 : 0,3 (1 phần 1000g trân châu trộn 300g đường nâu)."
+      },
+      {
+        id: 14,
+        cat: "Trân châu",
+        q: "Nồi trân châu tự động nấu và ủ theo thời gian nào?",
+        options: ["Nấu 20 phút, ủ 15 phút", "Nấu 25 phút, ủ 20 phút", "Nấu 30 phút, ủ 15 phút", "Nấu 25 phút, ủ 10 phút"],
+        answer: 1,
+        exp: "Nồi tự nấu 25 phút (mỗi 5 phút khuấy 1 lần), sau đó tự chuyển qua chế độ ủ 20 phút."
+      },
+      {
+        id: 15,
+        cat: "Trân châu",
+        q: "Trân châu đường đen giữ ấm ở nhiệt độ nào và tối đa bao lâu?",
+        options: ["35°C trong 6 giờ", "45°C trong 8 giờ", "30°C trong 4 giờ", "50°C trong 6 giờ"],
+        answer: 0,
+        exp: "Chỉnh giữ ấm 35°C, bảo quản tối đa 6 giờ. Sau 2h cứ mỗi 30 phút thêm 60ml nước nóng/1000g trân châu."
+      },
+      {
+        id: 16,
+        cat: "Trà ủ",
+        q: "Nhiệt độ nước và thời gian ủ Trà hoa nhài là bao nhiêu?",
+        options: ["70°C - 5 phút", "80°C - 8 phút", "90°C - 10 phút", "90°C - 8 phút"],
+        answer: 0,
+        exp: "Trà nhài ủ mở nắp 5 phút ở 70°C. Tỷ lệ trà : nước nóng : đá = 1 : 25 : 15."
+      },
+      {
+        id: 17,
+        cat: "Trà ủ",
+        q: "Nhiệt độ nước và thời gian ủ Hồng trà Ruby là bao nhiêu?",
+        options: ["70°C - 5 phút", "90°C - 8 phút", "90°C - 10 phút", "85°C - 12 phút"],
+        answer: 2,
+        exp: "Hồng trà Ruby ủ đậy nắp 10 phút ở 90°C (5 phút mở nắp khuấy lại 1 lần). Tỷ lệ 1 : 1 : 30 (trà : siro nâu : nước)."
+      },
+      {
+        id: 18,
+        cat: "Trà ủ",
+        q: "Nhiệt độ nước và thời gian ủ Trà Ô Long là bao nhiêu?",
+        options: ["70°C - 5 phút", "90°C - 8 phút", "90°C - 10 phút", "80°C - 6 phút"],
+        answer: 1,
+        exp: "Trà Ô Long ủ đậy nắp kín 8 phút ở 90°C. Tỷ lệ trà : nước nóng : đá = 1 : 28 : 12."
+      },
+      {
+        id: 19,
+        cat: "Trà ủ",
+        q: "Cả 3 loại nước cốt trà (Trà nhài, Hồng trà Ruby, Trà Ô Long) bảo quản tối đa bao lâu?",
+        options: ["4 giờ", "6 giờ", "12 giờ", "18 giờ"],
+        answer: 1,
+        exp: "Tất cả nước cốt trà ủ đều bảo quản 6 giờ trong thùng giữ nhiệt và đổ bỏ khi hết giờ."
+      },
+      {
+        id: 20,
+        cat: "Kem & Sữa",
+        q: "Tỷ lệ pha Trà sữa (nước Hồng trà : bột pha trà sữa) là bao nhiêu?",
+        options: ["2 : 1", "3 : 1", "4 : 1", "10 : 3"],
+        answer: 1,
+        exp: "Hồng trà : bột trà sữa = 3 : 1 (1 phần = 2000g hồng trà + 666g bột trà sữa), bảo quản 6 giờ."
+      },
+      {
+        id: 21,
+        cat: "Kem & Sữa",
+        q: "Tỷ lệ pha Nước cốt dừa và Nước cốt sữa (bột : nước nóng : đá viên) là giống nhau. Tỷ lệ đó là?",
+        options: ["10 : 7 : 3", "10 : 5 : 5", "8 : 6 : 2", "10 : 8 : 2"],
+        answer: 0,
+        exp: "Cả Nước cốt dừa và Nước cốt sữa đều có tỷ lệ bột : nước nóng : đá viên = 10 : 7 : 3 (6h ca đong / 12h tủ lạnh)."
+      },
+      {
+        id: 22,
+        cat: "Kem & Sữa",
+        q: "Tỷ lệ pha Nước Matcha (bột matcha : nước lọc) và thời gian xay trên máy sinh tố là?",
+        options: ["1:2, xay 10s", "1:3, xay 13s", "1:4, xay 15s", "1:3, xay 20s"],
+        answer: 1,
+        exp: "1 phần Nước Matcha: 100g bột + 300g nước lọc, xay 13 giây, lọc vào ca 2,5L, bảo quản 12h tủ mát."
+      }
+    ];
+
+    const CHEATSHEET = [
+      {
+        cat: "tea",
+        title: "Trà hoa nhài",
+        tag: "HSD: 6 giờ",
+        lines: [
+          "Tỷ lệ (trà : nước nóng : đá) = <strong>1 : 25 : 15</strong>",
+          "Nhiệt độ <strong>70°C</strong>, mở nắp ủ <strong>5 phút</strong>.",
+          "1 phần = 100g trà + 2500g nước 70°C + 1500g đá."
+        ]
+      },
+      {
+        cat: "tea",
+        title: "Hồng trà Ruby",
+        tag: "HSD: 6 giờ",
+        lines: [
+          "Tỷ lệ (trà : siro đường nâu : nước nóng) = <strong>1 : 1 : 30</strong>",
+          "Nhiệt độ <strong>90°C</strong>, đậy nắp ủ <strong>10 phút</strong> (5 phút khuấy 1 lần).",
+          "1 phần = 100g (2 túi) trà + 3000g nước 90°C + 100g siro nâu."
+        ]
+      },
+      {
+        cat: "tea",
+        title: "Trà Ô Long",
+        tag: "HSD: 6 giờ",
+        lines: [
+          "Tỷ lệ (trà : nước nóng : đá) = <strong>1 : 28 : 12</strong>",
+          "Nhiệt độ <strong>90°C</strong>, đậy nắp kín ủ <strong>8 phút</strong>.",
+          "1 phần = 100g (2 túi) trà + 2800g nước 90°C + 1200g đá."
+        ]
+      },
+      {
+        cat: "jelly",
+        title: "Trân châu đường đen",
+        tag: "Giữ ấm 35°C • 6 giờ",
+        lines: [
+          "Tỷ lệ (trân châu : siro đường nâu) = <strong>1 : 0,3</strong>",
+          "Nấu tự động <strong>25 phút</strong> → tự ủ <strong>20 phút</strong> → rửa nước lọc 5 lần.",
+          "Sau 2h, cứ 30 phút thêm 60ml nước nóng / 1000g trân châu."
+        ]
+      },
+      {
+        cat: "jelly",
+        title: "Thạch trà",
+        tag: "Lạnh 3 ngày • Thường 12h",
+        lines: [
+          "Tỷ lệ (pudding : trà xanh : siro đường : nước nóng) = <strong>1 : 2 : 0,7 : 5</strong>",
+          "1 phần = 300g pudding + 600g trà xanh + 210g đường + 1500g nước nóng."
+        ]
+      },
+      {
+        cat: "jelly",
+        title: "Thạch nho",
+        tag: "Lạnh 3 ngày • Thường 12h",
+        lines: [
+          "Tỷ lệ (pudding : cốt nho : siro đường : nước nóng) = <strong>1 : 1,6 : 0,3 : 10</strong>",
+          "1 phần = 300g pudding + 480g siro nho + 90g đường + 3000g nước nóng."
+        ]
+      },
+      {
+        cat: "milk",
+        title: "Kem Nguyên vị / Kem Matcha",
+        tag: "Lạnh 18 giờ",
+        lines: [
+          "Tỷ lệ (bột kem : nước lọc) = <strong>3 : 8</strong>",
+          "Khuấy 5 phút → đậy nắp ủ <strong>20 phút</strong> → khuấy lại và lọc."
+        ]
+      },
+      {
+        cat: "milk",
+        title: "Trà sữa / Cốt dừa / Cốt sữa / Matcha",
+        tag: "6h - 12h",
+        lines: [
+          "<strong>Trà sữa:</strong> Hồng trà : bột = <strong>3 : 1</strong> (6 giờ).",
+          "<strong>Nước cốt dừa & cốt sữa:</strong> bột : nước nóng : đá = <strong>10 : 7 : 3</strong> (6h ca / 12h lạnh).",
+          "<strong>Nước Matcha:</strong> 100g bột + 300g nước lọc, xay <strong>13s</strong> (12h tủ mát)."
+        ]
+      },
+      {
+        cat: "topping",
+        title: "Định lượng & Thao tác lắc cốc",
+        tag: "Chuẩn quán",
+        lines: [
+          "Lắc cốc chữ X (đáy hướng lên): <strong>6 ~ 10 lần</strong>.",
+          "Đá lạnh: bình thường đầy miệng / ít đá ngang logo Bingxue; đổ nước cách miệng 0,5cm.",
+          "Thạch dừa & mứt: 1 thìa gạt = <strong>25g ± 2g</strong>. Thạch trà xanh: 1 thìa lớn = <strong>80g ± 5g</strong>.",
+          "Trân châu đường đen: 1 thìa gạt = <strong>80g</strong>, 1 thìa đầy = <strong>100g ± 5g</strong>."
+        ]
+      }
+    ];
+
+    // State lưu trữ trong localStorage
+    const STORE_BEST = "bingxue_best_streak";
+    const STORE_WRONG = "bingxue_wrong_ids";
+
+    let streak = 0;
+    let bestStreak = Number(localStorage.getItem(STORE_BEST) || 0);
+    let wrongIds = JSON.parse(localStorage.getItem(STORE_WRONG) || "[]");
+
+    let currentMode = "quick";
+    let pool = [];
+    let currentIdx = 0;
+    let score = 0;
+    let maxRunStreak = 0;
+    let timerId = null;
+    let timeLeft = 60;
+    let answered = false;
+
+    // DOM elements
+    const uiStreak = document.getElementById("ui-streak");
+    const uiBest = document.getElementById("ui-best");
+    const uiWrongCount = document.getElementById("ui-wrong-count");
+    const totalQ = document.getElementById("total-q");
+
+    const tabHome = document.getElementById("tab-home");
+    const tabQuiz = document.getElementById("tab-quiz");
+    const tabResult = document.getElementById("tab-result");
+    const tabCheat = document.getElementById("tab-cheatsheet");
+
+    const quizModeLabel = document.getElementById("quiz-mode-label");
+    const quizTimer = document.getElementById("quiz-timer");
+    const quizProgressText = document.getElementById("quiz-progress-text");
+    const progressFill = document.getElementById("progress-fill");
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+    const feedbackBox = document.getElementById("feedback-box");
+    const nextBtn = document.getElementById("next-btn");
+
+    function updateStatsUI() {
+      uiStreak.textContent = streak;
+      uiBest.textContent = bestStreak;
+      uiWrongCount.textContent = wrongIds.length;
+      totalQ.textContent = QUESTIONS.length;
+    }
+
+    function saveWrongIds() {
+      localStorage.setItem(STORE_WRONG, JSON.stringify(wrongIds));
+      updateStatsUI();
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function switchTab(name) {
+      stopTimer();
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === name);
+      });
+      tabHome.classList.toggle("hidden", name !== "home");
+      tabCheat.classList.toggle("hidden", name !== "cheatsheet");
+      tabQuiz.classList.add("hidden");
+      tabResult.classList.add("hidden");
+
+      if (name === "review") {
+        startQuiz("wrong");
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function startQuiz(mode) {
+      currentMode = mode;
+      stopTimer();
+      streak = 0;
+      score = 0;
+      maxRunStreak = 0;
+      currentIdx = 0;
+      updateStatsUI();
+
+      if (mode === "wrong") {
+        const wrongPool = QUESTIONS.filter(q => wrongIds.includes(q.id));
+        if (wrongPool.length === 0) {
+          alert("Tuyệt vời! Bạn hiện không có câu nào bị sai để ôn lại 🎉");
+          switchTab("home");
+          return;
+        }
+        pool = shuffle(wrongPool);
+        quizModeLabel.textContent = "Chữa câu sai";
+      } else if (mode === "quick") {
+        pool = shuffle(QUESTIONS).slice(0, 10);
+        quizModeLabel.textContent = "Luyện nhanh 10 câu";
+      } else if (mode === "speed60") {
+        pool = shuffle(QUESTIONS);
+        quizModeLabel.textContent = "⚡ Chế độ 60 giây";
+        timeLeft = 60;
+        quizTimer.classList.remove("hidden", "urgent");
+        quizTimer.textContent = `⏱ ${timeLeft}s`;
+        timerId = setInterval(() => {
+          timeLeft--;
+          quizTimer.textContent = `⏱ ${timeLeft}s`;
+          if (timeLeft <= 10) quizTimer.classList.add("urgent");
+          if (timeLeft <= 0) {
+            stopTimer();
+            showResult();
+          }
+        }, 1000);
+      } else {
+        pool = shuffle(QUESTIONS);
+        quizModeLabel.textContent = "Toàn bộ bộ đề";
+      }
+
+      if (mode !== "speed60") {
+        quizTimer.classList.add("hidden");
+      }
+
+      tabHome.classList.add("hidden");
+      tabCheat.classList.add("hidden");
+      tabResult.classList.add("hidden");
+      tabQuiz.classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function exitQuiz() {
+      stopTimer();
+      switchTab("home");
+    }
+
+    function restartLastMode() {
+      startQuiz(currentMode);
+    }
+
+    function renderQuestion() {
+      if (currentIdx >= pool.length) {
+        if (currentMode === "speed60" && timeLeft > 0) {
+          pool = pool.concat(shuffle(QUESTIONS));
+        } else {
+          showResult();
+          return;
+        }
+      }
+
+      answered = false;
+      const item = pool[currentIdx];
+      feedbackBox.classList.add("hidden");
+      nextBtn.classList.add("hidden");
+
+      const totalDisplay = currentMode === "speed60" ? "∞" : pool.length;
+      quizProgressText.textContent = `Câu ${currentIdx + 1}/${totalDisplay}`;
+      const pct = currentMode === "speed60"
+        ? ((60 - timeLeft) / 60) * 100
+        : ((currentIdx) / pool.length) * 100;
+      progressFill.style.width = `${Math.min(100, pct)}%`;
+
+      questionText.innerHTML = `<span style="font-size:12px; color:var(--primary); display:block; margin-bottom:4px;">[${item.cat}]</span>${item.q}`;
+      optionsContainer.innerHTML = "";
+
+      const letters = ["A", "B", "C", "D"];
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt}</span>`;
+        btn.addEventListener("click", () => selectAnswer(idx, btn));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(idx, clickedBtn) {
+      if (answered) return;
+      answered = true;
+
+      const item = pool[currentIdx];
+      const allBtns = optionsContainer.querySelectorAll(".option-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      const isCorrect = idx === item.answer;
+      if (isCorrect) {
+        clickedBtn.classList.add("correct");
+        score++;
+        streak++;
+        if (streak > maxRunStreak) maxRunStreak = streak;
+        if (streak > bestStreak) {
+          bestStreak = streak;
+          localStorage.setItem(STORE_BEST, bestStreak);
+        }
+        wrongIds = wrongIds.filter(id => id !== item.id);
+        saveWrongIds();
+
+        feedbackBox.className = "feedback-box ok";
+        feedbackBox.innerHTML = `<strong>Chính xác! 🔥 (+1 Streak)</strong><br>${item.exp}`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns[item.answer].classList.add("correct");
+        streak = 0;
+        if (!wrongIds.includes(item.id)) {
+          wrongIds.push(item.id);
+        }
+        saveWrongIds();
+
+        feedbackBox.className = "feedback-box bad";
+        feedbackBox.innerHTML = `<strong>Chưa đúng rồi 🥺 (Reset Streak)</strong><br>${item.exp}`;
+      }
+
+      updateStatsUI();
+      feedbackBox.classList.remove("hidden");
+      nextBtn.classList.remove("hidden");
+
+      if (currentMode === "speed60") {
+        setTimeout(() => {
+          if (timeLeft > 0) nextQuestion();
+        }, 650);
+      }
+    }
+
+    function nextQuestion() {
+      currentIdx++;
+      renderQuestion();
+    }
+
+    function showResult() {
+      stopTimer();
+      tabQuiz.classList.add("hidden");
+      tabResult.classList.remove("hidden");
+
+      const totalAnswered = currentMode === "speed60" ? (currentIdx + (answered ? 1 : 0)) : pool.length;
+      const acc = totalAnswered > 0 ? Math.round((score / totalAnswered) * 100) : 0;
+
+      document.getElementById("res-score").textContent = `${score}/${totalAnswered}`;
+      document.getElementById("res-acc").textContent = `${acc}%`;
+      document.getElementById("res-streak").textContent = maxRunStreak;
+
+      const emoji = document.getElementById("res-emoji");
+      const title = document.getElementById("res-title");
+      const sub = document.getElementById("res-subtitle");
+
+      if (acc >= 90) {
+        emoji.textContent = "👑";
+        title.textContent = "Đỉnh của chóp!";
+        sub.textContent = "Thuộc làu công thức rồi, tự tin đứng quầy thôi!";
+      } else if (acc >= 70) {
+        emoji.textContent = "🎉";
+        title.textContent = "Khá tốt đó!";
+        sub.textContent = "Chỉ còn vài câu hơi nhầm xíu thôi, bấm ôn câu sai là ngon ngay.";
+      } else {
+        emoji.textContent = "💪";
+        title.textContent = "Cố lên chút nữa nha!";
+        sub.textContent = "Xem lại bảng Tóm tắt nhanh rồi thử lại 1 vòng nữa nhé.";
+      }
+    }
+
+    // Render Cheat Sheet
+    function renderCheatsheet(cat = "all") {
+      const container = document.getElementById("note-list");
+      container.innerHTML = "";
+      const list = cat === "all" ? CHEATSHEET : CHEATSHEET.filter(x => x.cat === cat);
+      list.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "note-item";
+        div.innerHTML = `
+          <h4><span>${item.title}</span><span class="note-tag">${item.tag}</span></h4>
+          <ul>${item.lines.map(l => `<li>${l}</li>`).join("")}</ul>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    document.querySelectorAll(".filter-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderCheatsheet(pill.dataset.cat);
+      });
+    });
+
+    // Init
+    updateStatsUI();
+    renderCheatsheet("all");
+  </script>
+</body>
+</html>
